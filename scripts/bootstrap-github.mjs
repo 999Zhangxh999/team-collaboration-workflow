@@ -163,11 +163,16 @@ export async function bootstrapGitHub({
   await request('PUT', `/repos/${repository}/topics`, { names: TOPICS });
 
   for (const label of LABELS) {
-    await request(
-      'PUT',
-      `/repos/${repository}/labels/${encodeURIComponent(label.name)}`,
-      { color: label.color, description: label.description },
-    );
+    try {
+      await request(
+        'PATCH',
+        `/repos/${repository}/labels/${encodeURIComponent(label.name)}`,
+        { color: label.color, description: label.description },
+      );
+    } catch (error) {
+      if (error.status !== 404) throw error;
+      await request('POST', `/repos/${repository}/labels`, label);
+    }
   }
 
   const warnings = [];
