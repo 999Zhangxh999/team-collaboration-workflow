@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "使用与协作问题"
+    url: "https://github.com/999Zhangxh999/team-collaboration-workflow/discussions"
+    about: "提问、分享想法，以及讨论流程改进。"
+  - name: "安全漏洞（私下报告）"
+    url: "https://github.com/999Zhangxh999/team-collaboration-workflow/security/advisories/new"
+    about: "请勿通过公开 Issue 披露安全漏洞，使用 GitHub 私密漏洞报告。"

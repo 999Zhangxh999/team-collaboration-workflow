@@ -1,0 +1,7 @@
+# 默认所有路径由维护者审查。
+* @999Zhangxh999
+
+# 团队扩充后的推荐拆分示例：取消注释，并替换为真实账号或组织团队。
+# /docs/ @your-org/docs-team
+# /.github/ @your-org/platform-team
+# /scripts/ @your-org/tooling-team

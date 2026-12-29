@@ -1,0 +1,66 @@
+name: "🐛 缺陷报告"
+description: "报告一个可复现的问题，帮助团队定位并修复。"
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你的反馈。请先搜索现有 Issue，确认不是重复报告；安全漏洞请使用上方的私下报告入口。
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 用一两句话说明哪里出了问题，以及造成了什么影响。
+      placeholder: 例如：在 README 中点击某链接返回 404。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 提供从干净环境开始的最短可复现步骤。
+      placeholder: |
+        1. 克隆仓库并运行 ...
+        2. 打开 ...
+        3. 观察 ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 尽量附报错、日志或截图。
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 环境
+      description: 操作系统、Node.js 版本、浏览器或 GitHub 页面等。
+      placeholder: "例如：Windows 11，Node.js 22.0.0，Chrome 最新版"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 补充信息
+      description: 相关链接、最近变更、临时规避方法或可能的原因。
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已经搜索过现有 Issues，没有找到重复报告。
+          required: true
+        - label: 这不是需要私下报告的安全漏洞。
+          required: true

@@ -1,0 +1,16 @@
+{
+  "name": "team-collaboration-workflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A reusable GitHub team collaboration workflow: issues, pull requests, code review, CI, and releases.",
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check-repository.mjs",
+    "test": "node --test",
+    "bootstrap": "node scripts/bootstrap-github.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,81 @@
+name: PR policy
+
+on:
+  pull_request:
+    types:
+      - opened
+      - edited
+      - synchronize
+      - reopened
+      - labeled
+      - unlabeled
+
+permissions:
+  contents: read
+
+jobs:
+  policy:
+    name: pr-policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Validate PR title and linked issue
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          node <<'NODE'
+          const title = process.env.PR_TITLE || '';
+          const body = process.env.PR_BODY || '';
+          const labels = new Set(
+            (process.env.PR_LABELS || '')
+              .split(',')
+              .map((label) => label.trim())
+              .filter(Boolean),
+          );
+          const author = process.env.PR_AUTHOR || '';
+
+          const errors = [];
+          const allowedTypes = 'feat|fix|docs|test|refactor|perf|build|ci|chore|revert';
+          const titlePattern = new RegExp(
+            `^(?:${allowedTypes})(?:\\([a-z0-9._/-]+\\))?!?: .{2,100}$`,
+            'u',
+          );
+
+          if (!titlePattern.test(title)) {
+            errors.push(
+              'PR 标题必须符合 Conventional Commits，例如 "docs: clarify release steps"，类型限 ' +
+                allowedTypes +
+                '，总长度 2–100 个字符。',
+            );
+          }
+
+          const hasIssueLink =
+            /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?|refs?)\s+#\d+\b/i.test(body) ||
+            /https:\/\/github\.com\/[^\s]+\/issues\/\d+/i.test(body);
+          const isExempt =
+            labels.has('skip-issue-link') || author === 'dependabot[bot]';
+
+          if (!hasIssueLink && !isExempt) {
+            errors.push(
+              'PR 描述必须用 Closes/Fixes/Resolves/Refs #<issue> 关联 Issue。' +
+                '若确属无需 Issue 的文档或工程例外，请由维护者添加 skip-issue-link 标签。',
+            );
+          }
+
+          if (errors.length > 0) {
+            for (const error of errors) {
+              console.log(`::error::${error}`);
+            }
+            process.exit(1);
+          }
+
+          console.log(`PR policy passed: ${title}`);
+          console.log(hasIssueLink ? 'Issue 关联：已检测。' : 'Issue 关联：使用显式例外。');
+          NODE
